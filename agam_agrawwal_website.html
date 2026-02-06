@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agam Agrawwal | Multi-Country PMO & Governance Specialist</title>
+    <meta name="description" content="PMO leader with 11+ years building governance structures across multi-country operations. Specialist in transforming fragmented delivery into unified outcomes.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #0a1628;
+            --navy-light: #1a2d4a;
+            --gold: #c9a962;
+            --gold-light: #e8d5a3;
+            --white: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-400: #ced4da;
+            --gray-600: #6c757d;
+            --gray-800: #343a40;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--gray-800);
+            line-height: 1.7;
+            background: var(--white);
+        }
+
+        h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 1rem; }
+        h3 { font-size: 1.3rem; }
+        p { margin-bottom: 1rem; }
+        
+        a { color: var(--gold); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--gold-light); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        section { padding: 5rem 0; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+        }
+
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { font-family: var(--font-display); font-size: 1.3rem; color: var(--white); font-weight: 700; }
+        .logo span { color: var(--gold); }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--gray-200); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.5px; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+        .nav-toggle span { display: block; width: 25px; height: 2px; background: var(--white); margin: 5px 0; }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 80%; height: 200%;
+            background: radial-gradient(ellipse, rgba(201, 169, 98, 0.08) 0%, transparent 70%);
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        .hero-label {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gold);
+            border-radius: 2px;
+        }
+
+        .hero h1 { color: var(--white); margin-bottom: 1.5rem; }
+        .hero h1 span { color: var(--gold); }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-400);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary { background: var(--gold); color: var(--navy); }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+        .btn-secondary { background: transparent; color: var(--white); border: 1px solid var(--gray-400); }
+        .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* Stats */
+        .stats-bar {
+            background: var(--gray-100);
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+        .stat-number { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+        .stat-label { font-size: 0.9rem; color: var(--gray-600); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Problem Section */
+        .problem { background: var(--white); }
+        .problem-content { max-width: 800px; margin: 0 auto; text-align: center; }
+        .problem h2 { color: var(--navy); margin-bottom: 2rem; }
+        .problem h2 span { color: var(--gold); }
+        .problem-text { font-size: 1.15rem; color: var(--gray-600); margin-bottom: 2rem; }
+
+        .problem-list { text-align: left; max-width: 600px; margin: 0 auto; list-style: none; }
+        .problem-list li { position: relative; padding-left: 2rem; margin-bottom: 1rem; color: var(--gray-800); font-size: 1.05rem; }
+        .problem-list li::before { content: '✗'; position: absolute; left: 0; color: #dc3545; font-weight: bold; }
+
+        /* Solution Section */
+        .solution { background: var(--navy); color: var(--white); }
+        .solution h2 { text-align: center; margin-bottom: 3rem; }
+        .solution h2 span { color: var(--gold); }
+
+        .solution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+        .solution-card {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .solution-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .solution-icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .solution-card h3 { color: var(--white); margin-bottom: 1rem; }
+        .solution-card p { color: var(--gray-400); font-size: 0.95rem; margin-bottom: 0; }
+
+        /* Proof Section */
+        .proof { background: var(--white); }
+        .proof h2 { text-align: center; color: var(--navy); margin-bottom: 3rem; }
+        .proof h2 span { color: var(--gold); }
+
+        .proof-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+
+        .proof-card {
+            padding: 2rem;
+            background: var(--gray-100);
+            border-radius: 5px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .proof-company { font-size: 0.85rem; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+        .proof-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--navy); margin-bottom: 1rem; }
+        .proof-results { list-style: none; }
+        .proof-results li { position: relative; padding-left: 1.5rem; margin-bottom: 0.5rem; color: var(--gray-600); font-size: 0.95rem; }
+        .proof-results li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-weight: bold; }
+
+        /* Clients */
+        .clients { background: var(--gray-100); padding: 4rem 0; }
+        .clients-content { text-align: center; }
+        .clients-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gray-600); margin-bottom: 2rem; }
+        .clients-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+        .client-tag { padding: 0.8rem 1.5rem; background: var(--white); border-radius: 3px; font-size: 0.95rem; font-weight: 500; color: var(--navy); border: 1px solid var(--gray-200); }
+
+        /* ChisokuLab */
+        .chisokulab { background: var(--white); }
+        .chisokulab-content { max-width: 700px; margin: 0 auto; text-align: center; }
+        .chisokulab h2 { color: var(--navy); }
+        .chisokulab-badge { display: inline-block; background: var(--navy); color: var(--gold); padding: 0.4rem 1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; margin-bottom: 1.5rem; }
+        .chisokulab p { color: var(--gray-600); font-size: 1.1rem; }
+
+        .chisokulab-features { display: flex; justify-content: center; gap: 3rem; margin-top: 2.5rem; flex-wrap: wrap; }
+        .chisokulab-feature { text-align: center; }
+        .chisokulab-feature-icon { width: 60px; height: 60px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; }
+        .chisokulab-feature h4 { font-family: var(--font-body); font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+
+        /* Contact */
+        .contact { background: var(--navy); color: var(--white); }
+        .contact-content { text-align: center; max-width: 600px; margin: 0 auto; }
+        .contact h2 { margin-bottom: 1rem; }
+        .contact h2 span { color: var(--gold); }
+        .contact-intro { color: var(--gray-400); font-size: 1.1rem; margin-bottom: 2.5rem; }
+
+        .contact-methods { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3rem; }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.25rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .contact-method:hover { border-color: var(--gold); background: rgba(201, 169, 98, 0.1); }
+        .contact-method-icon { font-size: 1.3rem; }
+        .contact-method-text { color: var(--white); font-weight: 500; }
+
+        .availability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 50px;
+            color: #22c55e;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .availability-dot {
+            width: 8px; height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* Footer */
+        footer { background: var(--navy-light); padding: 2rem 0; text-align: center; }
+        footer p { color: var(--gray-600); font-size: 0.9rem; margin: 0; }
+        footer a { color: var(--gray-400); }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .solution-grid, .proof-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy); flex-direction: column; padding: 1rem 2rem; gap: 1rem; }
+            .nav-links.active { display: flex; }
+            .nav-toggle { display: block; }
+            .hero { padding-top: 100px; }
+            .hero-cta { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+            .stat-number { font-size: 2rem; }
+            section { padding: 3rem 0; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 1rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">Agam<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#problem">The Problem</a></li>
+                <li><a href="#solution">How I Help</a></li>
+                <li><a href="#proof">Results</a></li>
+                <li><a href="#chisokulab">ChisokuLab</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" onclick="toggleNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-label">Multi-Country PMO Specialist</span>
+                <h1>Unified <span>Governance</span> Across Borders</h1>
+                <p class="hero-subtitle">I help enterprises transform fragmented multi-country operations into unified, predictable delivery — through structured PMO setup and cross-border governance.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Let's Talk</a>
+                    <a href="#proof" class="btn btn-secondary">See Results</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">11+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Countries Unified</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$3.2M</div>
+                    <div class="stat-label">Value Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">94%</div>
+                    <div class="stat-label">Governance Adoption</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Problem -->
+    <section class="problem" id="problem">
+        <div class="container">
+            <div class="problem-content">
+                <h2>Scaling Across <span>Countries</span>?</h2>
+                <p class="problem-text">Enterprises expanding internationally hit the same wall:</p>
+                <ul class="problem-list">
+                    <li>Every country runs its own way — no unified visibility</li>
+                    <li>Status meetings multiply, but clarity doesn't</li>
+                    <li>Governance exists on paper, not in practice</li>
+                    <li>Leadership can't get a single view of what's happening</li>
+                    <li>Projects slip, budgets overrun, blame circles endlessly</li>
+                    <li>Post-M&A integration becomes a multi-year nightmare</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="solution" id="solution">
+        <div class="container">
+            <h2>How I <span>Help</span></h2>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">🏗️</div>
+                    <h3>PMO Setup</h3>
+                    <p>Build central PMO structures from scratch — governance frameworks, reporting rhythms, portfolio prioritization, and team enablement that actually get adopted.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">🌍</div>
+                    <h3>Cross-Border Governance</h3>
+                    <p>Unify fragmented operations across geographies. Create visibility, standardize delivery, and give leadership a single source of truth.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">🔧</div>
+                    <h3>PMO Rescue</h3>
+                    <p>Turn around governance that exists on paper but doesn't work. Fix what's broken, align stakeholders, and make delivery predictable again.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof -->
+    <section class="proof" id="proof">
+        <div class="container">
+            <h2>Proven <span>Results</span></h2>
+            <div class="proof-grid">
+                <div class="proof-card">
+                    <div class="proof-company">Yamaha — Global (2025)</div>
+                    <div class="proof-title">7-Country Governance Unification</div>
+                    <ul class="proof-results">
+                        <li>Unified 7 countries under single governance framework</li>
+                        <li>Reduced overdue deliverables from 28% to 12%</li>
+                        <li>Delivered $3.2M incremental benefit</li>
+                        <li>Saved 900 hrs/year via LLM automation</li>
+                    </ul>
+                </div>
+                <div class="proof-card">
+                    <div class="proof-company">Shawbrook Bank — UK (2020-2021)</div>
+                    <div class="proof-title">Central PMO from Scratch</div>
+                    <ul class="proof-results">
+                        <li>Established PMO across 12 programs</li>
+                        <li>94% governance adoption in 90 days</li>
+                        <li>98% audit pass rate, zero major findings</li>
+                        <li>Trained 120+ stakeholders on Agile</li>
+                    </ul>
+                </div>
+                <div class="proof-card">
+                    <div class="proof-company">Sun Life — Asia (2018-2020)</div>
+                    <div class="proof-title">Multi-Country PMO Transformation</div>
+                    <ul class="proof-results">
+                        <li>Unified fragmented Asia IT operations</li>
+                        <li>Cut reporting time from 10 days to 1 day (90%)</li>
+                        <li>On-time delivery improved 71% to 90%</li>
+                        <li>Standardized governance across markets</li>
+                    </ul>
+                </div>
+                <div class="proof-card">
+                    <div class="proof-company">Etihad Airways — Middle East (2021-2024)</div>
+                    <div class="proof-title">Multi-Team Delivery Leadership</div>
+                    <ul class="proof-results">
+                        <li>Managed 40+ FTE across 3 teams</li>
+                        <li>108% account revenue growth in 16 months</li>
+                        <li>+8.1 pts EBITDA margin improvement</li>
+                        <li>Escalation volume reduced 37%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients -->
+    <div class="clients">
+        <div class="container">
+            <div class="clients-content">
+                <p class="clients-label">Trusted by enterprises across industries</p>
+                <div class="clients-grid">
+                    <span class="client-tag">Yamaha</span>
+                    <span class="client-tag">Siemens</span>
+                    <span class="client-tag">Etihad Airways</span>
+                    <span class="client-tag">Dubai Airports</span>
+                    <span class="client-tag">Shawbrook Bank</span>
+                    <span class="client-tag">Sun Life Financial</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ChisokuLab -->
+    <section class="chisokulab" id="chisokulab">
+        <div class="container">
+            <div class="chisokulab-content">
+                <span class="chisokulab-badge">Founder</span>
+                <h2>ChisokuLab</h2>
+                <p>Beyond consulting, I'm building practical decision frameworks for mid-managers navigating complexity. The name comes from the Japanese concept "Chisoku" (知足) — knowing what is enough. Helping leaders decide with clarity, not chaos.</p>
+                <div class="chisokulab-features">
+                    <div class="chisokulab-feature">
+                        <div class="chisokulab-feature-icon">📐</div>
+                        <h4>Decision Frameworks</h4>
+                    </div>
+                    <div class="chisokulab-feature">
+                        <div class="chisokulab-feature-icon">🧘</div>
+                        <h4>Eastern Wisdom</h4>
+                    </div>
+                    <div class="chisokulab-feature">
+                        <div class="chisokulab-feature-icon">⚡</div>
+                        <h4>Practical Tools</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Let's <span>Talk</span></h2>
+                <p class="contact-intro">Scaling across geographies? Need unified governance? Building a PMO from scratch? Let's explore if I can help.</p>
+                
+                <div class="contact-methods">
+                    <a href="mailto:agam.ag2424@gmail.com" class="contact-method">
+                        <span class="contact-method-icon">✉️</span>
+                        <span class="contact-method-text">agam.ag2424@gmail.com</span>
+                    </a>
+                    <a href="https://linkedin.com/in/agamagrawwal" target="_blank" class="contact-method">
+                        <span class="contact-method-icon">💼</span>
+                        <span class="contact-method-text">linkedin.com/in/agamagrawwal</span>
+                    </a>
+                    <a href="tel:+919718789256" class="contact-method">
+                        <span class="contact-method-icon">📱</span>
+                        <span class="contact-method-text">+91 9718 789 256</span>
+                    </a>
+                </div>
+
+                <div class="availability-badge">
+                    <span class="availability-dot"></span>
+                    Open to: Director/Head of PMO | Consulting Engagements
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Agam Agrawwal. Multi-Country PMO Specialist & Founder, <a href="#chisokulab">ChisokuLab</a>.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
